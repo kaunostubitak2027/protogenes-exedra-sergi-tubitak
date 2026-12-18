@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaunos Protogenes Exedrası</title>
+<meta name="claude:search" content="Kaunos agorasındaki Protogenes Exedrası için sanal sergi sitesi. Giriş ekranından sonra altyazılı, iki boyutlu bir agora animasyonu oynar, ardından exedranın bugünkü fotoğrafı ile heykelli 360 derecelik geçmiş görünümü arasında geçilebilen bir tur açılır. Sesli betimleme, yazılı metin ve ekran okuyucu desteği vardır. Beş bronz heykelin bilgi kartları, önce-sonra karşılaştırması ve konum haritası içerir. Arkeolojik sanal müze, sanal tur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2ebdf,#14191a);--ink:light-dark(#1d1a16,#ece4d6);--soft:light-dark(#5b5247,#b5ab9b);--card:light-dark(#fffaf1,#1d2426);--line:light-dark(#dccfba,#2c3638);--deep:#0d353b;--deep2:#0a282d;--stone:#efe5d3;--bronze:light-dark(#9a5a1f,#dd9a55);--bronze-b:#c98140}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body.kilit{overflow:hidden}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(30px,4.4vw,46px)}
+[hidden]{display:none!important}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--bronze-b);outline-offset:3px}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--bronze-b);color:#1b1006;font-weight:700;font-size:18px;text-decoration:none}
+.btn:hover{background:#dc9450}
+.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+.ghost:hover{background:rgba(255,255,255,.26)}
+.gecici{display:none;position:absolute;z-index:5;font-size:13px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:8px}
+body.temp .gecici{display:block}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.gec{position:fixed;left:12px;top:-80px;z-index:100;background:#fff;color:#0a282d;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}.gec:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#ust{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);color:#fff;transition:background .3s}
+#ust.dolu{background:rgba(10,40,45,.92);backdrop-filter:blur(8px)}
+#ust .marka{font-family:Cinzel,serif;font-weight:700;font-size:18px;color:#fff;text-decoration:none;margin-right:auto}
+#ust nav{display:flex;gap:4px;overflow-x:auto}
+#ust nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+#ust nav a:hover{background:rgba(255,255,255,.14)}
+@media(max-width:640px){#ust .marka{display:none}#ust{justify-content:center;padding-inline:8px}#ust nav a{font-size:14px;padding:10px 8px}}
+</style>
+<a class="gec" href="#tur">Doğrudan sanal tura geç</a>
+<header id="ust">
+  <a class="marka" href="#giris">Protogenes Exedrası</a>
+  <nav aria-label="Bölümler">
+    <a href="#tur">Sanal tur</a>
+    <a href="#heykeller">Heykeller</a>
+    <a href="#konum">Konum</a>
+    <a href="#kaynaklar">Kaynaklar</a>
+  </nav>
+</header>
+
+<style>
+#giris{position:relative;height:100svh;min-height:520px;display:grid;place-items:end center;color:#fff;overflow:hidden;background:var(--deep2)}
+#giris picture,#giris picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#giris::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,25,29,.55) 0%,rgba(6,25,29,0) 30%,rgba(6,25,29,0) 45%,rgba(6,25,29,.88) 100%)}
+#giris .ic{position:relative;z-index:2;text-align:center;padding:0 20px clamp(56px,11vh,120px);max-width:900px}
+#giris .alt{font-size:clamp(15px,2vw,18px);font-weight:600;letter-spacing:.02em;opacity:.92;margin:0 0 14px}
+#giris h1{font-size:clamp(36px,6.4vw,72px);text-shadow:0 2px 24px rgba(0,0,0,.45);margin-bottom:28px}
+#giris .btn{min-width:180px;min-height:56px;font-size:21px}
+#giris .atla{display:block;margin:18px auto 0;color:#fff;opacity:.85;font-size:15px;background:none;border:0;text-decoration:underline;min-height:44px}
+#giris .gecici{left:16px;bottom:16px}
+</style>
+<section id="giris">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="gorseller/arkaplan_dikey.jpg">
+    <img src="gorseller/arkaplan_yatay.jpg" alt="Protogenes Exedrası'nın bugünkü hâli: yarım daire biçimli taş bank ve arkasındaki yıkık duvarlar">
+  </picture>
+  <div class="ic">
+    <p class="alt" id="altBaslik">Kaunos · Protogenes Exedrası</p>
+    <h1 id="baslik">Agora'yı keşfetmeye hazır mısın?</h1>
+    <button class="btn" id="evet">Evet</button>
+    <button class="atla" id="betimliBasla">Sesli betimlemeyle izle (görme engelliler için)</button>
+    <button class="atla" id="direkTur">Videoyu geç, doğrudan 360° tura git</button>
+  </div>
+  <span class="gecici">Geçici görüntü · 3D taramadan</span>
+</section>
+
+<style>
+#oynatici{position:fixed;inset:0;z-index:60;background:#000;display:none}
+#oynatici.acik{display:block}
+#oynatici video{width:100%;height:100%;object-fit:contain;background:#000}
+#oynatici video::cue{font-family:"Source Sans 3",sans-serif;font-size:clamp(17px,2.6vw,26px);background:rgba(0,0,0,.65);color:#fff}
+#oynatici .bar{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:max(14px,env(safe-area-inset-top,0px)) max(4vw,16px) 24px;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0))}
+#oynatici .cevir{display:none;position:absolute;left:0;right:0;top:calc(84px + env(safe-area-inset-top,0px));margin:0;text-align:center;color:#ddd;font-size:14px}
+@media(orientation:portrait){#oynatici .cevir{display:block}}
+#oynatici .bar .bos{margin-left:auto}
+#oynatici .kucuk{min-height:44px;padding:0 16px;font-size:15px}
+#oynatici .kucuk[aria-pressed=false]{opacity:.6;text-decoration:line-through}
+#oynatici .ilerleme{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.2)}
+#oynatici .ilerleme i{display:block;height:100%;width:0;background:var(--bronze-b)}
+#oynatici .betimKutu{position:absolute;left:50%;top:calc(80px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(760px,calc(100% - 32px));margin:0;background:rgba(10,40,45,.92);color:#fff;padding:14px 18px;border-radius:12px;font-size:clamp(16px,2.2vw,20px);line-height:1.45;border-left:4px solid var(--bronze-b)}
+#oynatici .dokum{position:absolute;inset:0;z-index:5;overflow:auto;background:#0a282d;color:#ece4d6;padding:max(20px,env(safe-area-inset-top,0px)) max(5vw,16px) 40px}
+#oynatici .dokum h2{font-size:28px;margin:18px 0 12px}#oynatici .dokum ol{max-width:70ch;padding-left:1.2em}#oynatici .dokum li{margin-bottom:12px}#oynatici .dokum b{color:#e6a463}
+</style>
+<div id="oynatici" role="dialog" aria-label="Agora videosu">
+  <video id="video" playsinline preload="metadata" src="video/agora.mp4">
+    <track id="altyazi" kind="subtitles" srclang="tr" label="Türkçe" src="video/altyazi_tr.vtt" default>
+    <track id="betimIz" kind="descriptions" srclang="tr" label="Sesli betimleme" src="video/betimleme_tr.vtt">
+  </video>
+  <audio id="anlatim" preload="auto" src="ses/anlatim.mp3"></audio>
+  <div class="bar">
+    <button class="btn ghost kucuk" id="ccBtn" aria-pressed="true">Altyazı</button>
+    <button class="btn ghost kucuk" id="sesBtn" aria-pressed="true" hidden>Sesli anlatım</button>
+    <button class="btn ghost kucuk" id="btBtn" aria-pressed="false">Sesli betimleme</button>
+    <button class="btn ghost kucuk" id="dokumBtn" aria-expanded="false" aria-controls="dokum">Yazılı metin</button>
+    <button class="btn kucuk bos" id="atla">Atla ›</button>
+  </div>
+  <p class="cevir" aria-hidden="true">Daha iyi izlemek için telefonunu yan çevir</p>
+  <p class="betimKutu" id="betimKutu" hidden></p>
+  <div class="dokum" id="dokum" role="region" aria-label="Videonun yazılı metni" tabindex="-1" hidden><button class="btn kucuk" id="dokumKapat">Kapat ve videoya dön</button><h2>Videonun yazılı metni</h2><ol id="dokumListe"></ol></div>
+  <div class="ilerleme"><i id="ilerleme"></i></div>
+</div>
+
+<style>
+#tur{background:var(--deep);color:#fff;padding-bottom:0}
+#tur .ust{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:22px}
+#tur h2{margin:0}
+#tur p{margin:6px 0 0;color:#cfe0df;max-width:60ch}
+.secici{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
+.secici button{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:none;color:#fff;font-weight:700;font-size:16px}
+.secici button[aria-pressed=true]{background:var(--stone);color:var(--deep2)}
+#sahne{position:relative;overflow:hidden;height:min(78svh,760px);min-height:420px;margin-inline:calc(-1*max(5vw,16px));background:#000}
+#pano{position:absolute;inset:0}
+.liste{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.liste button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:15px}.liste button:hover{background:rgba(255,255,255,.2)}
+#panel p{color:var(--ink)}#panel .gorunus{margin:0 0 14px}#panel .gorunus b{color:var(--bronze);font-size:14px}#panel .gorunus p{margin:4px 0 0}
+#bugunFoto{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:cover;background:#000}
+#sahne .gecici{left:16px;top:16px}
+#sahne .bekle{position:absolute;inset:0;display:grid;place-items:center;color:#cfe0df;font-weight:600}
+.hs{width:42px;height:42px;border-radius:50%;background:var(--bronze-b);color:#1b1006;border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.45);display:grid!important;place-items:center;font:700 14px "Source Sans 3",sans-serif;cursor:pointer}
+.hs:hover{background:#e6a463}
+.hs span{pointer-events:none}
+#panel{position:absolute;z-index:6;top:16px;right:16px;bottom:16px;width:min(380px,calc(100% - 32px));background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.4);overflow:auto;transform:translateX(calc(100% + 24px));transition:transform .35s}
+#panel{visibility:hidden;transition:transform .35s,visibility 0s .35s}#panel.acik{transform:none;visibility:visible;transition:transform .35s}
+#panel img{width:100%;aspect-ratio:3/4;object-fit:cover;max-height:42%}
+#panel .ic{padding:18px 20px 22px}
+#panel .no{font-weight:700;color:var(--bronze);font-size:14px}
+#panel h3{font-size:28px;margin:4px 0 2px}
+#panel .kim{color:var(--soft);margin:0 0 12px}
+#panel blockquote{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--bronze-b);background:light-dark(#f5ecdd,#253033);font-style:italic}
+#panel .agiz{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:light-dark(#efe3cf,#2a3436)}#panel .agiz b{color:var(--bronze);font-size:14px}#panel .agiz p{margin:4px 0 0;font-style:italic;font-size:17px;line-height:1.5}
+#panel .kapat{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px}
+#panel .dinle{margin-top:14px;min-height:44px;font-size:16px}
+@media(max-width:640px){#panel{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:70%;transform:translateY(calc(100% + 24px))}#panel img{display:none}}
+</style>
+<section id="tur" class="band">
+  <div class="wrap">
+    <div class="ust">
+      <div>
+        <h2 id="turBaslik" tabindex="-1">360° sanal tur</h2>
+        <p id="turIpucu">Exedranın bugünkü hâli. Geçmiş'e geçince sürükleyerek etrafına bak, numaralı noktalara dokununca heykeli tanı.</p>
+      </div>
+      <div class="secici" id="donemSec" role="group" aria-label="Dönem">
+        <button id="btnBugun" aria-pressed="true">Bugün</button>
+        <button id="btnGecmis" aria-pressed="false">Geçmiş</button>
+      </div>
+    </div>
+    <div class="liste" id="heykelListe" role="group" aria-label="Heykeller: bilgi kartını açmak için seç"></div>
+    <p class="sr" id="sahneBetim" aria-live="polite"></p>
+    <div id="sahne">
+      <div class="bekle" id="bekle">360° görüntü yükleniyor…</div>
+      <div id="pano"></div>
+      <img id="bugunFoto" alt="Protogenes Exedrası'nın bugünkü hâli: yarım daire biçimli taş bank ve arkasındaki duvarlar" hidden>
+      <span class="gecici">Geçici görüntü · Kaunos çekimiyle değişecek</span>
+      <aside id="panel" role="region" aria-labelledby="pAd">
+        <button class="kapat" id="panelKapat" aria-label="Kapat">×</button>
+        <div class="ic">
+          <div class="no" id="pNo"></div>
+          <h3 id="pAd"></h3>
+          <p class="kim" id="pKim"></p>
+          <div class="gorunus" id="pGorunus"><b>Görünüşü</b><p id="pGorunusMetin"></p></div>
+          <div class="agiz" id="pAgiz"><b>Heykelin ağzından</b><p id="pAgizMetin"></p></div>
+          <div id="pMetin"></div>
+          <blockquote id="pYazit"></blockquote>
+          <button class="btn dinle" id="pDinle" hidden>Dinle</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+#exedra .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+#exedra p{max-width:66ch;margin:0 0 1em}
+.rakam{display:grid;gap:18px}
+.rakam div{border-top:2px solid var(--line);padding-top:12px}
+.rakam b{display:block;font-family:Cinzel,serif;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--bronze)}
+.rakam span{color:var(--soft)}
+@media(max-width:760px){#exedra .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="exedra" class="band">
+  <div class="wrap grid">
+    <div>
+      <h2>Bir oğlun anıtı</h2>
+      <div id="exMetin"></div>
+    </div>
+    <div class="rakam" id="exRakam"></div>
+  </div>
+</section>
+
+<style>
+#heykeller{padding-top:0}
+.kartlar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit}
+.kart img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.kart div{padding:12px 14px 16px}
+.kart small{color:var(--bronze);font-weight:700}
+.kart h3{font-size:21px;margin:2px 0}
+.kart p{margin:0;color:var(--soft);font-size:15px;line-height:1.4}
+.kart:hover{border-color:var(--bronze-b)}
+@media(max-width:1000px){.kartlar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.kartlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="heykeller" class="band">
+  <div class="wrap">
+    <h2>Beş heykel</h2>
+    <p style="color:var(--soft);margin:-4px 0 24px">Soldan sağa, kaidelerin sırasıyla. Bir karta dokununca 360° turda o heykele gidilir.</p>
+    <div class="kartlar" id="kartlar"></div>
+  </div>
+</section>
+
+<style>
+#karsilastir{background:var(--deep);color:#fff}
+.kars{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;max-width:1240px;margin:0 auto;background:#000;user-select:none}
+.kars img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kars .ust-kat{clip-path:inset(0 0 0 var(--k,50%))}
+.kars .cizgi{position:absolute;top:0;bottom:0;left:var(--k,50%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.kars .cizgi::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:var(--deep2);display:grid;place-items:center;font-weight:700}
+.kars input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.kars .et{position:absolute;bottom:14px;padding:6px 12px;border-radius:8px;background:rgba(0,0,0,.55);font-weight:700;font-size:15px}
+#karsilastir p{color:#cfe0df;max-width:62ch}
+</style>
+<section id="karsilastir" class="band">
+  <div class="wrap">
+    <h2>Bugün ve o zaman</h2>
+    <p>Çizgiyi kaydırarak exedranın bugünkü hâliyle heykelli canlandırmasını karşılaştır.</p>
+    <div class="kars" id="kars">
+      <img src="gorseller/karsilastirma_bugun.jpg" alt="Exedra bugün, heykelsiz">
+      <img class="ust-kat" src="gorseller/karsilastirma_gecmis.jpg" alt="Exedra beş bronz heykelle canlandırılmış hâli">
+      <span class="et" style="left:14px">Bugün</span><span class="et" style="right:14px">Canlandırma</span>
+      <div class="cizgi"></div>
+      <input type="range" id="karsiKaydir" min="0" max="100" value="50" aria-label="Karşılaştırma çizgisi: sola kaydırınca canlandırma, sağa kaydırınca bugünkü hâl daha çok görünür" aria-valuetext="Yarısı bugün, yarısı canlandırma">
+    </div>
+  </div>
+</section>
+
+<style>
+#konum{background:var(--stone);color:#1d1a16}
+#konum .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.harita{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#d8ccb5;display:grid;place-items:center;text-align:center;padding:20px;color:#4a4238}
+.harita iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#konum .linkler{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#konum .ikincil{background:transparent;border:2px solid #1d1a16;color:#1d1a16}
+#konum small{display:block;margin-top:14px;color:#6a5f51;font-size:14px}
+@media(max-width:760px){#konum .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="konum" class="band">
+  <div class="wrap grid">
+    <div>
+      <h2>Exedra bugün nerede?</h2>
+      <p id="kYer"></p>
+      <div class="linkler">
+        <a class="btn" id="kGoogle" href="#">Google Haritalar'da aç</a>
+        <a class="btn ikincil" id="kOsm" href="#">OpenStreetMap</a>
+      </div>
+      <small id="kNot"></small>
+    </div>
+    <div class="harita" id="harita">Harita yükleniyor. Görünmezse yandaki düğmeleri kullan.</div>
+  </div>
+</section>
+
+<style>
+#kaynaklar ol{padding-left:1.2em;max-width:76ch}
+#kaynaklar li{margin-bottom:.6em}
+footer{background:var(--deep2);color:#cfe0df;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer p{margin:0}
+</style>
+<section id="kaynaklar" class="band">
+  <div class="wrap">
+    <h2>Kaynaklar</h2>
+    <ol id="kListe"></ol>
+  </div>
+</section>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <p>Kaunos Protogenes Exedrası · Sanal sergi</p>
+    <p id="emek"></p>
+  </div>
+</footer>
+
+<script src="icerik.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script>
+{
+const C=window.ICERIK||{};const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(C.gecici)document.body.classList.add('temp');
+if(C.baslik)$('baslik').textContent=C.baslik;
+if(C.altBaslik)$('altBaslik').textContent=C.altBaslik;
+if(C.evetButonu)$('evet').textContent=C.evetButonu;
+const H=C.heykeller||[];
+
+/* üst menü */
+const ust=$('ust');const boya=()=>ust.classList.toggle('dolu',scrollY>innerHeight*0.6);addEventListener('scroll',boya,{passive:true});boya();
+
+/* video aşaması */
+const ov=$('oynatici'),v=$('video'),a=$('anlatim'),cc=$('ccBtn'),sb=$('sesBtn');
+let anlatimVar=false,anlatimAcik=true,bitti=false;
+a.addEventListener('loadedmetadata',()=>{anlatimVar=true;sb.hidden=false;v.volume=0.45});
+const esitle=()=>{if(!anlatimVar)return;if(Math.abs(a.currentTime-v.currentTime)>0.3)a.currentTime=Math.min(v.currentTime,a.duration||0)};
+v.addEventListener('play',()=>{if(anlatimVar&&anlatimAcik){esitle();a.play().catch(()=>{})}});
+v.addEventListener('pause',()=>a.pause());
+v.addEventListener('seeked',esitle);
+v.addEventListener('timeupdate',()=>{if(v.duration)$('ilerleme').style.width=(v.currentTime/v.duration*100)+'%'});
+v.addEventListener('ended',()=>bitir());
+v.addEventListener('error',()=>{if(ov.classList.contains('acik'))bitir()});
+const iz=()=>v.textTracks&&v.textTracks[0];
+const ccAyarla=on=>{const t=iz();if(t)t.mode=on?'showing':'hidden';cc.setAttribute('aria-pressed',on)};
+cc.onclick=()=>ccAyarla(cc.getAttribute('aria-pressed')!=='true');
+sb.onclick=()=>{anlatimAcik=!anlatimAcik;sb.setAttribute('aria-pressed',anlatimAcik);v.volume=anlatimAcik?0.45:1;if(anlatimAcik&&!v.paused){esitle();a.play().catch(()=>{})}else a.pause()};
+function basla(){bitti=false;ov.classList.add('acik');document.body.classList.add('kilit');v.currentTime=0;ccAyarla(true);sifirla();
+  if(!(betim&&konusuyor))v.play().catch(()=>{v.controls=true});(betim?btBtn:$('atla')).focus()}
+function bitir(){if(bitti)return;bitti=true;sus();v.pause();a.pause();ov.classList.remove('acik');document.body.classList.remove('kilit');
+  turAc();$('tur').scrollIntoView({behavior:'smooth'});$('turBaslik').focus({preventScroll:true});sahneyiAnlat()}
+/* sesli betimleme: betimleme ve (kayıtlı anlatım yoksa) altyazılar sırayla okunur, okurken video durur */
+const btBtn=$('btBtn'),btKutu=$('betimKutu'),SES='speechSynthesis' in window;let betim=false,konusuyor=false,beklet=null;const sira=[];
+const trSes=()=>{try{return speechSynthesis.getVoices().find(x=>/^tr/i.test(x.lang))||null}catch(e){return null}};
+function soyle(m,bitince){btKutu.textContent=m;btKutu.hidden=false;
+  const yedek=()=>{beklet=setTimeout(bitince,Math.max(1800,m.length*75))};
+  if(SES){try{const u=new SpeechSynthesisUtterance(m);u.lang='tr-TR';const vv=trSes();if(vv)u.voice=vv;u.onend=()=>bitince();u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;yedek()};speechSynthesis.speak(u);return}catch(e){}}
+  yedek()}
+function siradaki(){if(konusuyor||!sira.length)return;konusuyor=true;v.pause();
+  soyle(sira.shift(),()=>{konusuyor=false;if(sira.length)siradaki();else{btKutu.hidden=true;if(betim&&!bitti&&ov.classList.contains('acik'))v.play().catch(()=>{})}})}
+function sus(){sira.length=0;konusuyor=false;clearTimeout(beklet);if(SES)try{speechSynthesis.cancel()}catch(e){}btKutu.hidden=true}
+const izBul=k=>[...(v.textTracks||[])].find(t=>t.kind===k);
+function sifirla(){for(const k of['descriptions','subtitles']){const t=izBul(k);if(t&&t.cues)for(const c of t.cues)c._s=0}}
+function kuyrukla(t){if(!betim||!t||!t.activeCues)return;for(const c of t.activeCues)if(!c._s){c._s=1;sira.push(c.text)}siradaki()}
+{const d=izBul('descriptions');if(d){d.mode='hidden';d.addEventListener('cuechange',()=>kuyrukla(d))}
+ const s=izBul('subtitles');if(s)s.addEventListener('cuechange',()=>{if(!C.videoSesli&&(!anlatimVar||!anlatimAcik))kuyrukla(s)})}
+function betimAyarla(on){betim=on;btBtn.setAttribute('aria-pressed',on);try{localStorage.setItem('betimleme',on?'1':'0')}catch(e){}
+  if(on){sus();sira.push('Sesli betimleme açık.');siradaki()}else{sus();if(!bitti&&ov.classList.contains('acik')&&v.paused)v.play().catch(()=>{})}}
+btBtn.onclick=()=>betimAyarla(!betim);
+try{if(localStorage.getItem('betimleme')==='1'){betim=true;btBtn.setAttribute('aria-pressed','true')}}catch(e){}
+$('betimliBasla').onclick=()=>{betimAyarla(true);basla()};
+/* yazılı metin: betimleme ve anlatım satırları zaman sırasıyla */
+const dk=$('dokum');
+$('dokumBtn').onclick=()=>{const rows=[];for(const[k,ad]of[['descriptions','Betimleme'],['subtitles','Anlatım']]){const t=izBul(k);if(t&&t.cues)for(const c of t.cues)rows.push([c.startTime,ad,c.text])}
+  rows.sort((x,y)=>x[0]-y[0]);$('dokumListe').innerHTML=rows.length?rows.map(r=>'<li><b>'+esc(r[1])+':</b> '+esc(r[2])+'</li>').join(''):'<li>Metin yüklenemedi.</li>';
+  v.pause();sus();dk.hidden=false;$('dokumBtn').setAttribute('aria-expanded','true');dk.focus()};
+$('dokumKapat').onclick=()=>{dk.hidden=true;$('dokumBtn').setAttribute('aria-expanded','false');$('dokumBtn').focus();if(!bitti)v.play().catch(()=>{})};
+$('evet').onclick=basla;
+$('atla').onclick=bitir;
+$('direkTur').onclick=()=>{turAc();$('tur').scrollIntoView({behavior:'smooth'})};
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!dk.hidden){$('dokumKapat').click();return}if(ov.classList.contains('acik'))bitir();else if(pa.classList.contains('acik'))$('panelKapat').click()});
+
+/* 360 tur */
+const P=C.panorama||{};let viewer=null;
+const hsList=H.map((h,i)=>({pitch:h.pitch,yaw:h.yaw,cssClass:'hs',createTooltipFunc:(d)=>{d.innerHTML='<span>'+esc(h.no)+'</span>';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label',h.ad.replace(/[\[\]]/g,'')+' heykelini aç');d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();panelAc(i)}})},clickHandlerFunc:()=>panelAc(i)}));
+const foto=$('bugunFoto');let sahneYuklu=false,aktif='bugun';
+if(P.bugunFoto){foto.src=P.bugunFoto;foto.hidden=false;if(P.bugunBetimleme)foto.alt=P.bugunBetimleme}
+const sahneyiAnlat=()=>{$('sahneBetim').textContent=(aktif==='gecmis'?P.gecmisBetimleme:P.bugunBetimleme)||''};
+function turAc(){
+  if(viewer||!window.pannellum)return;
+  const kaynak=p=>Array.isArray(p)?{type:'cubemap',cubeMap:p}:{type:'equirectangular',panorama:p};
+  const sc={};
+  if(!P.bugunFoto)sc.bugun={...kaynak(P.bugun),hotSpots:P.gecmis?[]:hsList};
+  if(P.gecmis)sc.gecmis={...kaynak(P.gecmis),hotSpots:hsList};else $('donemSec').hidden=true;
+  viewer=pannellum.viewer('pano',{default:{firstScene:P.bugunFoto?'gecmis':'bugun',sceneFadeDuration:700,autoLoad:true,yaw:P.baslangicYon||0,pitch:P.baslangicEgim||0,hfov:100,minHfov:15,showFullscreenCtrl:true,compass:false},scenes:sc});
+  viewer.on('load',()=>{sahneYuklu=true;$('bekle').hidden=true});
+  viewer.on('error',()=>{$('bekle').textContent='360° görüntü yüklenemedi.'});
+}
+const donem=id=>{if(!viewer)turAc();aktif=id;if(id==='bugun'&&P.gecmis){pa.classList.remove('acik');if(pSes)pSes.pause()}$('btnBugun').setAttribute('aria-pressed',id==='bugun');$('btnGecmis').setAttribute('aria-pressed',id==='gecmis');
+  sahneyiAnlat();
+  if(P.bugunFoto){foto.hidden=id!=='bugun';return}
+  if(viewer&&viewer.getScene()!==id)viewer.loadScene(id,'same','same','same')};
+$('btnBugun').onclick=()=>donem('bugun');$('btnGecmis').onclick=()=>donem('gecmis');
+const turGoz=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){turAc();turGoz.disconnect()}},{rootMargin:'200px'});turGoz.observe($('tur'));
+
+/* bilgi paneli */
+const pa=$('panel');let pSes=null,acan=null;
+function panelAc(i){const h=H[i];if(!h)return;if(!pa.classList.contains('acik'))acan=document.activeElement;
+  $('pGorunusMetin').textContent=h.gorunus||'';$('pGorunus').hidden=!h.gorunus;
+  yuzeOdakla(h);
+  $('pNo').textContent='Kaide '+h.no;$('pAd').textContent=h.ad;$('pKim').textContent=h.kim||'';
+  $('pAgizMetin').textContent=h.agzindan||'';$('pAgiz').hidden=!h.agzindan;$('pMetin').textContent=h.metin||'';$('pYazit').textContent=h.yazit?'Yazıt: “'+h.yazit+'”':'';$('pYazit').hidden=!h.yazit;
+  if(pSes){pSes.pause();pSes=null}const d=$('pDinle');d.hidden=true;
+  if(h.ses){pSes=new Audio(h.ses);pSes.addEventListener('loadedmetadata',()=>{d.hidden=false});d.onclick=()=>{pSes.paused?pSes.play().catch(()=>{}):pSes.pause()}}
+  else if(SES&&h.agzindan){d.hidden=false;d.textContent='Heykelin ağzından dinle';d.onclick=()=>{if(speechSynthesis.speaking){speechSynthesis.cancel();return}const u=new SpeechSynthesisUtterance(h.agzindan);u.lang='tr-TR';const vv=trSes();if(vv)u.voice=vv;speechSynthesis.speak(u)}}
+  pa.classList.add('acik');$('panelKapat').focus()}
+$('panelKapat').onclick=()=>{pa.classList.remove('acik');if(pSes)pSes.pause();if(SES)try{speechSynthesis.cancel()}catch(e){}if(acan&&acan.focus)acan.focus({preventScroll:true});acan=null;if(viewer)viewer.lookAt(viewer.getPitch(),viewer.getYaw(),100,900)};
+function yuzeOdakla(h){if(!viewer)return;const s=$('sahne'),W=s.clientWidth||1,Ht=s.clientHeight||1,fov=16;
+  let yaw=h.yaw,pitch=h.pitch+3;
+  if(W>640){yaw+=(Math.min(380,W-32)+16)/2*fov/W}else{pitch-=0.3*fov*Ht/W}
+  viewer.lookAt(pitch,yaw,fov,900)}
+
+/* exedra metni */
+$('exMetin').innerHTML=(C.exedra?.metin||[]).map(t=>'<p>'+esc(t)+'</p>').join('');
+$('exRakam').innerHTML=(C.exedra?.rakamlar||[]).map(r=>'<div><b>'+esc(r.deger)+'</b><span>'+esc(r.aciklama)+'</span></div>').join('');
+
+/* heykel kartları */
+$('kartlar').innerHTML=H.map((h,i)=>'<button class="kart" data-i="'+i+'"><img loading="lazy" src="'+esc(h.gorsel)+'" alt="'+esc(h.ad)+' canlandırması"><div><small>'+esc(h.no)+'</small><h3>'+esc(h.ad)+'</h3><p>'+esc(h.kim)+'</p></div></button>').join('');
+$('heykelListe').innerHTML=H.map((h,i)=>'<button data-i="'+i+'" aria-label="'+esc(h.no+' '+h.ad.replace(/[\[\]]/g,''))+'">'+esc(h.no)+' · '+esc(h.ad)+'</button>').join('');
+$('heykelListe').addEventListener('click',e=>{const b=e.target.closest('button');if(b)heykeleGit(+b.dataset.i,false)});
+$('kartlar').addEventListener('click',e=>{const k=e.target.closest('.kart');if(k)heykeleGit(+k.dataset.i,true)});
+function heykeleGit(i,kaydir){
+  turAc();if(kaydir)$('tur').scrollIntoView({behavior:'smooth'});
+     setTimeout(()=>{if(!viewer)return;if(P.bugunFoto){donem('gecmis');if(sahneYuklu)panelAc(i);else{const f=()=>{viewer.off('load',f);panelAc(i)};viewer.on('load',f)}}
+       else if(P.gecmis&&viewer.getScene()!=='gecmis'){const f=()=>{viewer.off('load',f);panelAc(i)};viewer.on('load',f);donem('gecmis')}else panelAc(i)},kaydir?500:0)}
+
+/* karşılaştırma */
+const ks=$('karsiKaydir');ks.addEventListener('input',()=>{$('kars').style.setProperty('--k',ks.value+'%');ks.setAttribute('aria-valuetext','Yüzde '+ks.value+' bugün, yüzde '+(100-ks.value)+' canlandırma')});
+
+
+/* konum */
+const K=C.konum||{};
+if(K.enlem){const la=K.enlem,lo=K.boylam,d=0.006;
+  const f=document.createElement('iframe');f.title='Exedranın konumu';f.loading='lazy';
+  f.src='https://www.openstreetmap.org/export/embed.html?bbox='+(lo-d)+','+(la-d*0.75)+','+(lo+d)+','+(la+d*0.75)+'&layer=mapnik&marker='+la+','+lo;
+  $('harita').appendChild(f);
+  $('kGoogle').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(K.ara||(la+','+lo));
+  $('kOsm').href='https://www.openstreetmap.org/?mlat='+la+'&mlon='+lo+'#map=17/'+la+'/'+lo}
+$('kYer').textContent=K.yer||'';$('kNot').textContent=K.not||'';
+
+/* kaynaklar ve emek */
+$('kListe').innerHTML=(C.kaynaklar||[]).map(k=>'<li>'+esc(k)+'</li>').join('');
+$('emek').textContent=[C.hazirlayan&&('Hazırlayan: '+C.hazirlayan),C.danisman&&('Danışman: '+C.danisman)].filter(Boolean).join(' · ');
+}
+</script>
+</body>
+</html>
