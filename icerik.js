@@ -105,7 +105,22 @@ window.ICERIK = {
   },
 
   kaynaklar: [
-    "Işık, C. – Marek, Chr.: Das Monument des Protogenes in Kaunos. Asia Minor Studien Band 26, 1997. Türkçe çeviri: proje çalışması.",
+    "Akduru, H. E. (2022). Antik Çağda ticaret: Karıa bölgesinde bir araştırma. *Academic Knowledge*, *5*(1), 156–166.",
+    "Bulba, M. (1994). *Kaunos Tapınak Terasından ele geçen amfora dipleri* [Yüksek lisans tezi, Akdeniz Üniversitesi].",
+    "Çakmaklı, Ö. D. (2012). *Karia Bölgesi Roma Dönemi cam kap tipolojisi* [Doktora tezi, Ankara Üniversitesi].",
+    "Çelik, B. G. (2021). *1970-2011 yılları arasında Kaunos kazılarında ele geçen Rhodos sikkeleri* [Yüksek lisans tezi, Ankara Üniversitesi].",
+    "Çörtük, U. (2012). *Kaunos Liman Agorası anıtları* [Doktora tezi, Ege Üniversitesi].",
+    "Çörtük, U. (2013). Kaunos’ta M.Ö. IV. ve III. yüzyıldaki siyasal değişimlere genel bir bakış. *Mediterranean Journal of Humanities*, *3*(2), 81–90.",
+    "Diler, A. (1990). *Kaunos Kutsal Alanı* [Doktora tezi, Atatürk Üniversitesi].",
+    "Işık, C., & Marek, C. (1997). *Das Monument des Protogenes in Kaunos* (Asia Minor Studien, Bd. 26). Dr. Rudolf Habelt.",
+    "Kart, E. (2008). *Anadolu’da Isis Sarapis kültü ve bunun Kaunos’ta izleri* [Yüksek lisans tezi, Muğla Üniversitesi].",
+    "Meke, A. (2022). *Köyceğiz Dalyan kanallarında turizm sektöründe faaliyet gösteren teknelerin sera gazı emisyonları ve iklim değişikliğine olan etkilerinin belirlenmesi, sıfır salımlı ulaşımın gerçekleştirilmesi için alt yapı oluşturulması* [Yüksek lisans tezi, Muğla Sıtkı Koçman Üniversitesi].",
+    "Takmer, B. (2006). *Lex Portorii Provinciae Lyciae: Lykia Eyaleti Gümrük Yasası* [Doktora tezi, Akdeniz Üniversitesi].",
+    "Tayçu, Z. (2016). *Tarihi öneme sahip yerlerin şehir markası imajına etkileri: Muğla örneği* [Yüksek lisans tezi, Muğla Sıtkı Koçman Üniversitesi]."
+  ],
+  // Kaynakçanın altında görünen açıklamalar
+  kaynakNotlari: [
+    "Işık ve Marek (1997) çalışmasının Türkçe çevirisi proje kapsamında yapılmıştır.",
     "Heykel görselleri: yapay zekâ ile üretilen görsellerden 3D modele dönüştürüldü ve exedranın fotogrametri modeline yerleştirildi."
   ]
 };

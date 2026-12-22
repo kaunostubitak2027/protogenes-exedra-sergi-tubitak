@@ -280,8 +280,10 @@ body.temp .gecici{display:block}
 </section>
 
 <style>
-#kaynaklar ol{padding-left:1.2em;max-width:76ch}
-#kaynaklar li{margin-bottom:.6em}
+#kaynaklar ul{list-style:none;padding:0;margin:0;max-width:80ch}
+#kaynaklar li{margin-bottom:.7em;padding-left:2em;text-indent:-2em;line-height:1.5}
+#kaynakNot{margin-top:1.6em;max-width:80ch;font-size:.92em;color:var(--soft)}
+#kaynakNot p{margin:.3em 0}
 footer{background:var(--deep2);color:#cfe0df;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 footer p{margin:0}
@@ -289,7 +291,8 @@ footer p{margin:0}
 <section id="kaynaklar" class="band">
   <div class="wrap">
     <h2>Kaynaklar</h2>
-    <ol id="kListe"></ol>
+    <ul id="kListe"></ul>
+    <div id="kaynakNot"></div>
   </div>
 </section>
 <footer class="band" style="padding-block:28px">
@@ -444,7 +447,8 @@ if(K.enlem){const la=K.enlem,lo=K.boylam,d=0.006;
 $('kYer').textContent=K.yer||'';$('kNot').textContent=K.not||'';
 
 /* kaynaklar ve emek */
-$('kListe').innerHTML=(C.kaynaklar||[]).map(k=>'<li>'+esc(k)+'</li>').join('');
+$('kListe').innerHTML=(C.kaynaklar||[]).map(k=>'<li>'+esc(k).replace(/\*([^*]+)\*/g,'<em>$1</em>')+'</li>').join('');
+$('kaynakNot').innerHTML=(C.kaynakNotlari||[]).map(k=>'<p>'+esc(k)+'</p>').join('');
 $('emek').textContent=[C.hazirlayan&&('Hazırlayan: '+C.hazirlayan),C.danisman&&('Danışman: '+C.danisman)].filter(Boolean).join(' · ');
 }
 </script>
