@@ -16,8 +16,8 @@ window.ICERIK = {
   evetButonu: 'Evet',
 
   // Sitenin en altında görünür. Boş bırakılırsa o satır gizlenir.
-  hazirlayan: '',
-  danisman: '',
+  hazirlayan: 'Deniz Özsoy, Defne Güven, Ezgi Çalış',
+  danisman: 'Fatma Köklü',
 
   // 360° görüntüler (panorama klasörüne konur)
   panorama: {
