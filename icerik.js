@@ -6,7 +6,7 @@
 window.ICERIK = {
 
   // Geçici görüntüler kullanıldığı sürece true kalsın. Pazar günkü fotoğraflar yüklenince false yap.
-  gecici: true,
+  gecici: false,
 
   // Video kendi içinde seslendirmeyi taşıyor (sesli betimleme altyazıları ayrıca okumaz)
   videoSesli: true,
