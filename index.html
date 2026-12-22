@@ -101,9 +101,9 @@ body.temp .gecici{display:block}
 #oynatici .dokum h2{font-size:28px;margin:18px 0 12px}#oynatici .dokum ol{max-width:70ch;padding-left:1.2em}#oynatici .dokum li{margin-bottom:12px}#oynatici .dokum b{color:#e6a463}
 </style>
 <div id="oynatici" role="dialog" aria-label="Agora videosu">
-  <video id="video" playsinline preload="metadata" src="video/agora.mp4">
-    <track id="altyazi" kind="subtitles" srclang="tr" label="Türkçe" src="video/altyazi_tr.vtt" default>
-    <track id="betimIz" kind="descriptions" srclang="tr" label="Sesli betimleme" src="video/betimleme_tr.vtt">
+  <video id="video" playsinline preload="metadata" src="agora.mp4">
+    <track id="altyazi" kind="subtitles" srclang="tr" label="Türkçe" src="altyazi_tr.vtt" default>
+    <track id="betimIz" kind="descriptions" srclang="tr" label="Sesli betimleme" src="betimleme_tr.vtt">
   </video>
   <audio id="anlatim" preload="auto" src="ses/anlatim.mp3"></audio>
   <div class="bar">
@@ -146,9 +146,12 @@ body.temp .gecici{display:block}
 #panel .kim{color:var(--soft);margin:0 0 12px}
 #panel blockquote{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--bronze-b);background:light-dark(#f5ecdd,#253033);font-style:italic}
 #panel .agiz{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:light-dark(#efe3cf,#2a3436)}#panel .agiz b{color:var(--bronze);font-size:14px}#panel .agiz p{margin:4px 0 0;font-style:italic;font-size:17px;line-height:1.5}
+#panel .agizUst{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#panel .megafon{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--bronze-b);color:#1b1006;display:grid;place-items:center;padding:0}
+#panel .megafon:hover{background:#e6a463}#panel .megafon[aria-pressed=true]{background:#0d353b;color:#fff}
 #panel .kapat{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px}
 #panel .dinle{margin-top:14px;min-height:44px;font-size:16px}
-@media(max-width:640px){#panel{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:70%;transform:translateY(calc(100% + 24px))}#panel img{display:none}}
+@media(max-width:640px){#panel{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:62%;transform:none;transition:none;display:none}#panel.acik{display:block}#panel img{display:none}}
 </style>
 <section id="tur" class="band">
   <div class="wrap">
@@ -168,7 +171,7 @@ body.temp .gecici{display:block}
       <div class="bekle" id="bekle">360° görüntü yükleniyor…</div>
       <div id="pano"></div>
       <img id="bugunFoto" alt="Protogenes Exedrası'nın bugünkü hâli: yarım daire biçimli taş bank ve arkasındaki duvarlar" hidden>
-      <span class="gecici">Geçici görüntü · Kaunos çekimiyle değişecek</span>
+      <span class="gecici">Taslak · orijinal fotoğraflarla netleşecek</span>
       <aside id="panel" role="region" aria-labelledby="pAd">
         <button class="kapat" id="panelKapat" aria-label="Kapat">×</button>
         <div class="ic">
@@ -176,7 +179,7 @@ body.temp .gecici{display:block}
           <h3 id="pAd"></h3>
           <p class="kim" id="pKim"></p>
           <div class="gorunus" id="pGorunus"><b>Görünüşü</b><p id="pGorunusMetin"></p></div>
-          <div class="agiz" id="pAgiz"><b>Heykelin ağzından</b><p id="pAgizMetin"></p></div>
+          <div class="agiz" id="pAgiz"><div class="agizUst"><b>Heykelin ağzından</b><button class="megafon" id="pMegafon" type="button" aria-label="Heykelin ağzından dinle" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M2 9.5h3.5L16 4v16L5.5 14.5H2z"/><path fill="currentColor" d="M6 15l1.4 4.6h2.8L9 15z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M19 9a4 4 0 0 1 0 6M21.3 6.6a7.5 7.5 0 0 1 0 10.8"/></svg></button></div><p id="pAgizMetin"></p></div>
           <div id="pMetin"></div>
           <blockquote id="pYazit"></blockquote>
           <button class="btn dinle" id="pDinle" hidden>Dinle</button>
@@ -373,10 +376,15 @@ function turAc(){
   const sc={};
   if(!P.bugunFoto)sc.bugun={...kaynak(P.bugun),hotSpots:P.gecmis?[]:hsList};
   if(P.gecmis)sc.gecmis={...kaynak(P.gecmis),hotSpots:hsList};else $('donemSec').hidden=true;
-  viewer=pannellum.viewer('pano',{default:{firstScene:P.bugunFoto?'gecmis':'bugun',sceneFadeDuration:700,autoLoad:true,yaw:P.baslangicYon||0,pitch:P.baslangicEgim||0,hfov:100,minHfov:15,showFullscreenCtrl:true,compass:false},scenes:sc});
+  if(window.__turViewer){try{window.__turViewer.destroy()}catch(e){}}
+  $('pano').innerHTML='';
+  viewer=window.__turViewer=pannellum.viewer('pano',{default:{firstScene:P.bugunFoto?'gecmis':'bugun',sceneFadeDuration:700,autoLoad:true,yaw:P.baslangicYon||0,pitch:P.baslangicEgim||0,hfov:100,minHfov:15,showFullscreenCtrl:true,compass:false},scenes:sc});
   viewer.on('load',()=>{sahneYuklu=true;$('bekle').hidden=true});
+  viewer.on('animatefinished',()=>tazele());
   viewer.on('error',()=>{$('bekle').textContent='360° görüntü yüklenemedi.'});
 }
+function tazele(){if(!viewer)return;try{viewer.resize()}catch(e){}}
+addEventListener('scrollend',()=>tazele());
 const donem=id=>{if(!viewer)turAc();aktif=id;if(id==='bugun'&&P.gecmis){pa.classList.remove('acik');if(pSes)pSes.pause()}$('btnBugun').setAttribute('aria-pressed',id==='bugun');$('btnGecmis').setAttribute('aria-pressed',id==='gecmis');
   sahneyiAnlat();
   if(P.bugunFoto){foto.hidden=id!=='bugun';return}
@@ -385,7 +393,8 @@ $('btnBugun').onclick=()=>donem('bugun');$('btnGecmis').onclick=()=>donem('gecmi
 const turGoz=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){turAc();turGoz.disconnect()}},{rootMargin:'200px'});turGoz.observe($('tur'));
 
 /* bilgi paneli */
-const pa=$('panel');let pSes=null,acan=null;
+const pa=$('panel');let pSes=null,acan=null,agizAud=null;
+function agizSus(){if(agizAud){agizAud.pause();agizAud=null}if(SES)try{speechSynthesis.cancel()}catch(e){}const mg=$('pMegafon');if(mg){mg.setAttribute('aria-pressed','false');mg.setAttribute('aria-label','Heykelin ağzından dinle')}}
 function panelAc(i){const h=H[i];if(!h)return;if(!pa.classList.contains('acik'))acan=document.activeElement;
   $('pGorunusMetin').textContent=h.gorunus||'';$('pGorunus').hidden=!h.gorunus;
   yuzeOdakla(h);
@@ -393,11 +402,16 @@ function panelAc(i){const h=H[i];if(!h)return;if(!pa.classList.contains('acik'))
   $('pAgizMetin').textContent=h.agzindan||'';$('pAgiz').hidden=!h.agzindan;$('pMetin').textContent=h.metin||'';$('pYazit').textContent=h.yazit?'Yazıt: “'+h.yazit+'”':'';$('pYazit').hidden=!h.yazit;
   if(pSes){pSes.pause();pSes=null}const d=$('pDinle');d.hidden=true;
   if(h.ses){pSes=new Audio(h.ses);pSes.addEventListener('loadedmetadata',()=>{d.hidden=false});d.onclick=()=>{pSes.paused?pSes.play().catch(()=>{}):pSes.pause()}}
-  else if(SES&&h.agzindan){d.hidden=false;d.textContent='Heykelin ağzından dinle';d.onclick=()=>{if(speechSynthesis.speaking){speechSynthesis.cancel();return}const u=new SpeechSynthesisUtterance(h.agzindan);u.lang='tr-TR';const vv=trSes();if(vv)u.voice=vv;speechSynthesis.speak(u)}}
-  pa.classList.add('acik');$('panelKapat').focus()}
-$('panelKapat').onclick=()=>{pa.classList.remove('acik');if(pSes)pSes.pause();if(SES)try{speechSynthesis.cancel()}catch(e){}if(acan&&acan.focus)acan.focus({preventScroll:true});acan=null;if(viewer)viewer.lookAt(viewer.getPitch(),viewer.getYaw(),100,900)};
+  agizSus();const mg=$('pMegafon');mg.hidden=!(h.agzindan&&h.agizSes);
+  mg.onclick=()=>{if(mg.getAttribute('aria-pressed')==='true'){agizSus();return}
+    mg.setAttribute('aria-pressed','true');mg.setAttribute('aria-label','Seslendirmeyi durdur');
+    const bitti=()=>{mg.setAttribute('aria-pressed','false');mg.setAttribute('aria-label','Heykelin ağzından dinle')};
+    if(h.agizSes){agizAud=new Audio(h.agizSes);agizAud.onended=bitti;agizAud.play().catch(bitti)}
+    else{const u=new SpeechSynthesisUtterance(h.agzindan);u.lang='tr-TR';const vv=trSes();if(vv)u.voice=vv;u.onend=u.onerror=bitti;speechSynthesis.speak(u)}}
+  pa.classList.add('acik');$('panelKapat').focus({preventScroll:true});setTimeout(tazele,420);setTimeout(tazele,1000)}
+$('panelKapat').onclick=()=>{pa.classList.remove('acik');if(pSes)pSes.pause();agizSus();if(SES)try{speechSynthesis.cancel()}catch(e){}if(acan&&acan.focus)acan.focus({preventScroll:true});acan=null;if(viewer)viewer.lookAt(viewer.getPitch(),viewer.getYaw(),100,900);setTimeout(tazele,420)};
 function yuzeOdakla(h){if(!viewer)return;const s=$('sahne'),W=s.clientWidth||1,Ht=s.clientHeight||1,fov=16;
-  let yaw=h.yaw,pitch=h.pitch+3;
+  let yaw=h.yuzYaw??h.yaw,pitch=h.yuzPitch??(h.pitch+3);
   if(W>640){yaw+=(Math.min(380,W-32)+16)/2*fov/W}else{pitch-=0.3*fov*Ht/W}
   viewer.lookAt(pitch,yaw,fov,900)}
 
