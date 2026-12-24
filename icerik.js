@@ -50,6 +50,7 @@ window.ICERIK = {
     {
       no: 'P1', ad: '[Ky]dias', kim: "Lysias'ın oğlu",
       gorsel: 'gorseller/heykel_P1.jpg', ses: 'p1.mp3',
+      agizSes: 'p1_agiz.mp3',
       yaw: 74.3, pitch: 10.3, yuzYaw: 74.8, yuzPitch: 17.8,
       gorunus: "Genç bir erkek. Uzun bir himationa sarınmış, kumaş sol omzundan dolanıp aşağı iniyor. Gövdesi izleyiciye doğru yarı dönük, ağırlığı sol ayağında, sağ ayağı geride.",
       agzindan: "Ben Lysias'ın oğluyum. Adımın ilk harfleri taşta silindi; bilginler bana Kydias diyor. Bak, bedenim sana dönük. Sol ayağımın üstünde duruyorum, sağ ayağım geride, yalnızca parmaklarım yere değiyor. Sanki yürümeye hazırım. Yazıtım, bu ünlü heykelin adımı yıpranmaz taşta koruduğunu söyler. Bronzum kayboldu ama ayak izlerim hâlâ burada.",
@@ -59,6 +60,7 @@ window.ICERIK = {
     {
       no: 'P2', ad: 'Lysias', kim: "Artemes'in oğlu",
       gorsel: 'gorseller/heykel_P2.jpg', ses: 'p2.mp3',
+      agizSes: 'p2_agiz.mp3',
       yaw: 90.3, pitch: 7.7, yuzYaw: 90.0, yuzPitch: 13.9,
       gorunus: "Saçında sarmaşık yapraklarından bir çelenk olan bir erkek. Himationu bedenini sarıyor, kollarından biri kumaşı göğsünün önünde tutuyor. İki ayağıyla yere sağlam basıyor.",
       agzindan: "Ben Artemes'in oğlu Lysias'ım. Yanımda duran oğlum. Bir zamanlar sarı buklelerimin üstüne taze sarmaşıktan bir çelenk koydum. Halkım beni kentin prytanisi olarak övdü ve heykelimi koroların efendisi Dionysos'a adadı. İki ayağımla sağlam basıyorum, sağ bacağım biraz geride. Protogenes beni dostu olarak bu banka aldı.",
@@ -68,6 +70,7 @@ window.ICERIK = {
     {
       no: 'P3', ad: 'Protogenes', kim: 'Anıtı yaptıran',
       gorsel: 'gorseller/heykel_P3.jpg', ses: 'p3.mp3',
+      agizSes: 'p3_agiz.mp3',
       yaw: 106.1, pitch: 7.4, yuzYaw: 105.6, yuzPitch: 13.3,
       gorunus: "Kısa saçlı, sakalsız bir erkek. Exedranın tam ortasında, girişe doğru bakıyor. Himationuna sarınmış, dik ve sakin duruyor.",
       agzindan: "Ben Protogenes'im, bu exedrayı ben yaptırdım. Bankın tam ortasında, girişin karşısında duruyorum. Ayaklarım yere sağlam basıyor. Bu anıtları annemin, babamın, kendimin ve sevgili dostlarımın hatırasına bütün tanrılara adadım. Belki beni Rodos'taki resimlerimden tanıyorsun; bilginler öyle düşünüyor. Otur bankıma, biraz dinlen.",
