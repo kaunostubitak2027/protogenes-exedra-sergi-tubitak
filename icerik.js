@@ -110,8 +110,8 @@ window.ICERIK = {
     tur_bugun: 'tur_bugun.mp3',
     tur_gecmis: 'tur_gecmis.mp3',
     exedra: 'exedra.mp3',
-    karsilastirma: '',
-    konum: 'konum.mp3',
+    karsilastirma: 'karsilastirma.mp3',
+    konum: 'konum_ses.mp3',
     kapanis: 'kapanis.mp3'
   },
 
